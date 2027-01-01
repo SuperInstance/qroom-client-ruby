@@ -122,6 +122,9 @@ module Qroom
 
     # The room's event log. Each event carries its chain hash, so the result
     # can be fold-verified with Qroom::Chain.walk_wire.
+    #
+    # NOTE: the kernel's log.read treats `since` as a SKIP COUNT, not a sequence
+    # number: `since: 1` drops seq 1. With no `since` the whole log comes back.
     def logs(since: nil, limit: nil)
       query = []
       query << "since=#{since}" if since
@@ -213,7 +216,7 @@ module Qroom
       @http.request("POST", "#{@base}#{path}", body: Json.canonical(body), headers: auth_headers(authenticated))
     end
 
-    def request(method, path, body)
+    def request(method, path, body = nil)
       response = @http.request(method, "#{@base}#{path}",
                                body: body && Json.canonical(body),
                                headers: auth_headers(true))
