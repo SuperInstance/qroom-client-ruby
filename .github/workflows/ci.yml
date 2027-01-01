@@ -1,0 +1,102 @@
+# CI for qroom-client-ruby — the gates the gem promises, enforced by the repo.
+#
+# Before this file the repo had NO Actions at all:
+#   gh api repos/SuperInstance/qroom-client-ruby/contents/.github/workflows -> 404 Not Found
+# so every push to qroom-client-ruby ran ZERO checks. qroom-client is the
+# qroom room SDK for Ruby: it pairs a session with a room, calls room actions
+# with the right capability, surfaces approval requests instead of silently
+# granting them, follows the event log, and FOLD-VERIFIES that log with the
+# same canonical dialect the Rust kernel uses. The refusals — a capability
+# that does not cover the action, an approval request answered with a grant,
+# a log whose chain does not verify — were protected by nothing but memory.
+#
+# House shape (the house RubyGems chain — do not invent a new one):
+#   gem build -> gem install into a SCRATCH GEM_HOME -> run the suite
+#   FROM THE INSTALLED COPY, never from the working tree.
+#
+# Rules this file obeys:
+#   * NO third-party actions. The only actions referenced here are
+#     actions/checkout@v7 and actions/setup-node@v7; each is a first-party
+#     action whose major tag was verified to resolve AND to have a published
+#     release (gh api repos/actions/<action>/git/ref/tags/<major> and
+#     gh api repos/actions/<action>/releases/latest): checkout v7 -> v7.0.1
+#     (2026-07-20), setup-node v7 -> v7.2.0 (2026-12-02). The v4 pins the
+#     older sibling repos still carry are deprecated (Node 20); the runners
+#     now force them onto Node 24.
+#   * setup-node is here because this suite HAS a JS leg: the cross-language
+#     parity KAT runs the vendored qroom-chain.js walker under node and
+#     compares its verdict to the Ruby fold-verify, fixture by fixture. The
+#     node version is pinned exactly (22.23.4), not floating: a floating tag
+#     would silently change the node the parity claim was proven on.
+#   * NO ruby/setup-ruby (it is third-party) and NO version matrix. The
+#     ubuntu-24.04 runner ships a Ruby that satisfies the gemspec's own
+#     required_ruby_version (>= 3.0). A matrix needs a third-party action, so
+#     the wish for one is recorded in the PR body instead of being faked here.
+#   * The suite runs FROM THE INSTALLED COPY, not from the working tree: the
+#     gem is built, installed into a scratch GEM_HOME, the suite and its
+#     fixtures are copied into the installed gem directory, and the tests run
+#     with the working tree on no load path at all. The step PRINTS the
+#     loaded gem path, so which copy is under test is a fact, not a claim.
+#     This gem is the one case where the gem ALREADY SHIPS its tests, the
+#     L2 golden fixtures and the vendored walker on purpose — the gemspec
+#     says the parity claim must be provable from the installed copy, not
+#     only from a checkout — so the copy step is a belt-and-braces no-op here.
+#   * minitest — the gemspec's own declared development dependency — is
+#     installed into the scratch GEM_HOME: a scratch home hides the runner's
+#     system gems, and without it the suite dies on
+#     `cannot load such file -- minitest/autorun` before a single assertion.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  gem:
+    name: build, install, test from the installed copy
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          # Pinned exactly, not "22": the cross-language parity KAT proves the
+          # Ruby fold-verify against the vendored JS walker under THIS node.
+          # A floating tag would quietly change the node the claim was proven
+          # on. 22.23.4 exists on nodejs.org/dist.
+          node-version: '22.23.4'
+      - name: the ruby the runner ships (recorded, not pinned)
+        run: |
+          ruby --version
+          gem --version
+          node --version
+      - name: build the gem
+        run: gem build qroom-client.gemspec --output "$RUNNER_TEMP/qroom-client.gem"
+      - name: install into a SCRATCH GEM_HOME
+        run: |
+          export GEM_HOME="$RUNNER_TEMP/gem_home"
+          export GEM_PATH="$GEM_HOME"
+          export PATH="$GEM_HOME/bin:$PATH"
+          echo "GEM_HOME=$GEM_HOME" >> "$GITHUB_ENV"
+          echo "GEM_PATH=$GEM_PATH" >> "$GITHUB_ENV"
+          echo "PATH=$PATH" >> "$GITHUB_ENV"
+          gem install --no-document minitest -v '~> 5.0'
+          gem install --no-document --local "$RUNNER_TEMP/qroom-client.gem"
+      - name: the suite runs FROM THE INSTALLED COPY
+        run: |
+          GEMDIR=$(ruby -e "print Gem::Specification.find_by_name('qroom-client').gem_dir")
+          echo "installed at: $GEMDIR"
+          echo "the library under test is loaded from:"
+          ruby -e "require 'qroom-client'; puts Gem.loaded_specs['qroom-client'].full_gem_path"
+          cp -R test "$GEMDIR"/
+          cd "$GEMDIR"
+          for f in test/*_test.rb test/test_*.rb; do
+            [ -e "$f" ] || continue
+            case "$f" in *test_helper.rb) continue ;; esac
+            echo "[run] $f"
+            ruby -Ilib -Itest "$f"
+          done
