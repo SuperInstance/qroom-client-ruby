@@ -1,0 +1,37 @@
+{
+ "name": "truncated-midline",
+ "schema": "qroom-l2-fixture/v1",
+ "source": "A-events.log (real qroomd)",
+ "room": "377926a1ebe2",
+ "provenance": {
+  "kernelVersion": "v0.1.0-intf0d1b98",
+  "kernelSha": "f0d1b98aee6c7f1f478932236386953fc437d885",
+  "recorded": "2027-01-01T05:48:52Z",
+  "commands": "tools/l2-goldens/gen/capture.sh (rooms A-D) + gen/mutate.mjs for derived classes",
+  "logSha256": "6f9344a0513ca47c2e15593ece62d983b305ea17738cbbb5c9184b9acfc39ed3",
+  "observationSha256": null
+ },
+ "expected": {
+  "verdict": "BROKEN",
+  "records": 12,
+  "headHex": "16183bfb83c91dd08026ec531a2187986ef1749efbfc6a4856094551d74e8836",
+  "kept": 12,
+  "dropped": 1,
+  "recovered": true,
+  "reason": "partial trailing line",
+  "firstBreak": {
+   "seq": 13,
+   "line": 13,
+   "byteOffset": 3721,
+   "reason": "partial trailing line",
+   "recorded": null,
+   "expected": null,
+   "bodySeq": null
+  }
+ },
+ "oracle": {
+  "logsExit": 1,
+  "logs": "breaks at event 13 (line 13)"
+ },
+ "notes": "the last line cut 6 bytes short of its newline (power-loss mid-append): prefix verifies, partial trailing line reported"
+}

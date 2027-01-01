@@ -1,0 +1,37 @@
+{
+ "name": "byte-flip-hashdigit",
+ "schema": "qroom-l2-fixture/v1",
+ "source": "A-events.log (real qroomd)",
+ "room": "377926a1ebe2",
+ "provenance": {
+  "kernelVersion": "v0.1.0-intf0d1b98",
+  "kernelSha": "f0d1b98aee6c7f1f478932236386953fc437d885",
+  "recorded": "2027-01-01T05:48:52Z",
+  "commands": "tools/l2-goldens/gen/capture.sh (rooms A-D) + gen/mutate.mjs for derived classes",
+  "logSha256": "8f81a66708f38ccfa5696f6609b628a9a1c65def79e3054d93326e0779c71dac",
+  "observationSha256": null
+ },
+ "expected": {
+  "verdict": "BROKEN",
+  "records": 4,
+  "headHex": "fd7636f42fb0baa1ded3881dd75bbd8b7b32325b71c1d9984ecca74cbf916017",
+  "kept": 4,
+  "dropped": 9,
+  "recovered": true,
+  "reason": "hash mismatch: the line or an earlier one was changed",
+  "firstBreak": {
+   "seq": 5,
+   "line": 5,
+   "byteOffset": 902,
+   "reason": "hash mismatch: the line or an earlier one was changed",
+   "recorded": "d18b43c6730c43ca759d0009ed1f298783cdbaef7b124b6f91a9aed2b7d0c6e9",
+   "expected": "d18b43c673fc43ca759d0009ed1f298783cdbaef7b124b6f91a9aed2b7d0c6e9",
+   "bodySeq": null
+  }
+ },
+ "oracle": {
+  "logsExit": 1,
+  "logs": "breaks at event 5 (line 5)"
+ },
+ "notes": "one hex digit of line 5's stored hash flipped mid-file (0<->1 trap so the digit always changes); every later line is downstream"
+}

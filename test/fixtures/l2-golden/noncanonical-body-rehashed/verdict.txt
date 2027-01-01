@@ -1,0 +1,1 @@
+BROKEN mode=file seq=4 line=4 byte=710 kept=3 dropped=10 reason=body is not canonical (it did not round-trip) recorded=0f28dce17acd6395dd3674f04db7b78160d40bd63ea0a444fa8ad807ce74b3f9 expected=0f28dce17acd6395dd3674f04db7b78160d40bd63ea0a444fa8ad807ce74b3f9 body_seq=4

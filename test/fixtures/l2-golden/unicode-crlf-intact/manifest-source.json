@@ -1,0 +1,99 @@
+{
+  "manifest": {
+    "app": "blink",
+    "version": "0.1.0",
+    "title": "blink é 🔧 😀 <img src=x onerror=alert(1)>",
+    "components": [
+      "mcu"
+    ],
+    "needs": [
+      "rtos_sketch",
+      "gpio_read",
+      "gpio_write"
+    ],
+    "flash_kb": 4,
+    "ram_mb": 0,
+    "storage_mb": 1,
+    "health": {
+      "settle_ms": 100,
+      "heartbeat_ms": 500,
+      "watchdog_ms": 5000,
+      "tests": [
+        {
+          "name": "button\r\nCRLF-é😀-<img src=x onerror=alert(1)>-Ω",
+          "steps": [
+            {
+              "set": {
+                "pin": "D2",
+                "level": "high"
+              }
+            },
+            {
+              "expect": {
+                "pin": "LED",
+                "level": "high",
+                "within_ms": 300
+              }
+            },
+            {
+              "set": {
+                "pin": "D2",
+                "level": "low"
+              }
+            },
+            {
+              "wait": {
+                "ms": 50
+              }
+            },
+            {
+              "expect": {
+                "pin": "LED",
+                "level": "low",
+                "within_ms": 300
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "sketch": {
+    "name": "button-led",
+    "tick_ms": 20,
+    "inputs": [
+      {
+        "name": "btn",
+        "digital": {
+          "pin": "D2"
+        }
+      }
+    ],
+    "rules": [
+      {
+        "id": "on",
+        "when": {
+          "input": "btn",
+          "op": "==",
+          "value": 1
+        },
+        "then": [
+          {
+            "set": {
+              "pin": "LED",
+              "level": "high"
+            }
+          }
+        ],
+        "else": [
+          {
+            "set": {
+              "pin": "LED",
+              "level": "low"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,480 @@
+{
+  "edges": [
+    {
+      "kept": 0,
+      "name": "no-hash",
+      "reason": "line has no hash",
+      "verdict": "BROKEN",
+      "verdictText": "BROKEN mode=file seq=1 line=1 byte=0 kept=0 dropped=1 reason=line has no hash"
+    },
+    {
+      "kept": 0,
+      "name": "odd-hex",
+      "reason": "hash is not hex",
+      "verdict": "BROKEN",
+      "verdictText": "BROKEN mode=file seq=1 line=1 byte=0 kept=0 dropped=1 reason=hash is not hex"
+    },
+    {
+      "kept": 0,
+      "name": "non-hex",
+      "reason": "hash is not hex",
+      "verdict": "BROKEN",
+      "verdictText": "BROKEN mode=file seq=1 line=1 byte=0 kept=0 dropped=1 reason=hash is not hex"
+    },
+    {
+      "kept": 0,
+      "name": "short-hex",
+      "reason": "hash has the wrong length",
+      "verdict": "BROKEN",
+      "verdictText": "BROKEN mode=file seq=1 line=1 byte=0 kept=0 dropped=1 reason=hash has the wrong length"
+    },
+    {
+      "kept": 0,
+      "name": "dup-key",
+      "reason": "json: duplicate key \"seq\" at byte 9",
+      "verdict": "BROKEN",
+      "verdictText": "BROKEN mode=file seq=1 line=1 byte=0 kept=0 dropped=1 reason=json: duplicate key \"seq\" at byte 9"
+    },
+    {
+      "kept": 0,
+      "name": "raw-cr-in-string",
+      "reason": "json: expected no raw control character in a string at byte 33",
+      "verdict": "BROKEN",
+      "verdictText": "BROKEN mode=file seq=1 line=1 byte=0 kept=0 dropped=1 reason=json: expected no raw control character in a string at byte 33"
+    },
+    {
+      "kept": 0,
+      "name": "bad-number-01",
+      "reason": "json: expected ',' or '}' at byte 8",
+      "verdict": "BROKEN",
+      "verdictText": "BROKEN mode=file seq=1 line=1 byte=0 kept=0 dropped=1 reason=json: expected ',' or '}' at byte 8"
+    },
+    {
+      "kept": 0,
+      "name": "missing-data",
+      "reason": "data",
+      "verdict": "BROKEN",
+      "verdictText": "BROKEN mode=file seq=1 line=1 byte=0 kept=0 dropped=1 reason=data"
+    },
+    {
+      "kept": 0,
+      "name": "seq-is-string",
+      "reason": "seq",
+      "verdict": "BROKEN",
+      "verdictText": "BROKEN mode=file seq=1 line=1 byte=0 kept=0 dropped=1 reason=seq"
+    },
+    {
+      "kept": 0,
+      "name": "depth-65",
+      "reason": "json: nesting deeper than 64 at byte 117",
+      "verdict": "BROKEN",
+      "verdictText": "BROKEN mode=file seq=1 line=1 byte=0 kept=0 dropped=1 reason=json: nesting deeper than 64 at byte 117"
+    },
+    {
+      "kept": 0,
+      "name": "trailing-bytes",
+      "reason": "json: trailing content at byte 88",
+      "verdict": "BROKEN",
+      "verdictText": "BROKEN mode=file seq=1 line=1 byte=0 kept=0 dropped=1 reason=json: trailing content at byte 88"
+    },
+    {
+      "kept": 0,
+      "name": "seq-lie",
+      "reason": "seq 2 out of order, expected 1",
+      "verdict": "BROKEN",
+      "verdictText": "BROKEN mode=file seq=1 line=1 byte=0 kept=0 dropped=1 reason=seq 2 out of order, expected 1 recorded=1b0745d6aab20b73e4a873a3b38a8910f8cc29127e7964f4b63669f62ab11fd6 expected=1b0745d6aab20b73e4a873a3b38a8910f8cc29127e7964f4b63669f62ab11fd6 body_seq=2"
+    },
+    {
+      "kept": 0,
+      "name": "noncanonical-space",
+      "reason": "body is not canonical (it did not round-trip)",
+      "verdict": "BROKEN",
+      "verdictText": "BROKEN mode=file seq=1 line=1 byte=0 kept=0 dropped=1 reason=body is not canonical (it did not round-trip) recorded=c8cc919629acf02d538fdeaeed9787194bdf072aeea831ea8861d23a7cb0121f expected=c8cc919629acf02d538fdeaeed9787194bdf072aeea831ea8861d23a7cb0121f body_seq=1"
+    },
+    {
+      "kept": 0,
+      "name": "noncanonical-1.50",
+      "reason": "body is not canonical (it did not round-trip)",
+      "verdict": "BROKEN",
+      "verdictText": "BROKEN mode=file seq=1 line=1 byte=0 kept=0 dropped=1 reason=body is not canonical (it did not round-trip) recorded=7d2602935937b813d3475a475556bb86dfbe289996006c9b80c40da7b5064f7d expected=7d2602935937b813d3475a475556bb86dfbe289996006c9b80c40da7b5064f7d body_seq=1"
+    }
+  ],
+  "fixtures": [
+    {
+      "anchored": null,
+      "file": {
+        "dropped": 6,
+        "firstBreak": {
+          "bodySeq": 9,
+          "byteOffset": 1738,
+          "expected": "68ab1525865106064a1387d7ad0723bc6d289b83c17d2f50d6a0866c7d260243",
+          "line": 8,
+          "reason": "seq 9 out of order, expected 8",
+          "recorded": "68ab1525865106064a1387d7ad0723bc6d289b83c17d2f50d6a0866c7d260243",
+          "seq": 8
+        },
+        "headHex": "96c2672352d6128e7d99d7cbb6abafaea9eeffc5b8c7e3b8b17800d16ddbbab6",
+        "kept": 7,
+        "mode": "file",
+        "reason": "seq 9 out of order, expected 8",
+        "records": 7,
+        "verdict": "BROKEN",
+        "verdictText": "BROKEN mode=file seq=8 line=8 byte=1738 kept=7 dropped=6 reason=seq 9 out of order, expected 8 recorded=68ab1525865106064a1387d7ad0723bc6d289b83c17d2f50d6a0866c7d260243 expected=68ab1525865106064a1387d7ad0723bc6d289b83c17d2f50d6a0866c7d260243 body_seq=9"
+      },
+      "name": "body-seq-offbyone-rehashed",
+      "wire": null
+    },
+    {
+      "anchored": null,
+      "file": {
+        "dropped": 9,
+        "firstBreak": {
+          "bodySeq": null,
+          "byteOffset": 902,
+          "expected": "d18b43c673fc43ca759d0009ed1f298783cdbaef7b124b6f91a9aed2b7d0c6e9",
+          "line": 5,
+          "reason": "hash mismatch: the line or an earlier one was changed",
+          "recorded": "d18b43c6730c43ca759d0009ed1f298783cdbaef7b124b6f91a9aed2b7d0c6e9",
+          "seq": 5
+        },
+        "headHex": "fd7636f42fb0baa1ded3881dd75bbd8b7b32325b71c1d9984ecca74cbf916017",
+        "kept": 4,
+        "mode": "file",
+        "reason": "hash mismatch: the line or an earlier one was changed",
+        "records": 4,
+        "verdict": "BROKEN",
+        "verdictText": "BROKEN mode=file seq=5 line=5 byte=902 kept=4 dropped=9 reason=hash mismatch: the line or an earlier one was changed recorded=d18b43c6730c43ca759d0009ed1f298783cdbaef7b124b6f91a9aed2b7d0c6e9 expected=d18b43c673fc43ca759d0009ed1f298783cdbaef7b124b6f91a9aed2b7d0c6e9"
+      },
+      "name": "byte-flip-hashdigit",
+      "wire": null
+    },
+    {
+      "anchored": null,
+      "file": {
+        "dropped": null,
+        "firstBreak": null,
+        "headHex": "f4466e6ffda49b19c6e8f59f22c57d515d6a7773921d7f03538119a180fbab45",
+        "kept": null,
+        "mode": "file",
+        "reason": null,
+        "records": 18,
+        "verdict": "VERIFIED",
+        "verdictText": "VERIFIED mode=file records=18 head=f4466e6ffda49b19c6e8f59f22c57d515d6a7773921d7f03538119a180fbab45"
+      },
+      "name": "deny-approval-arc",
+      "wire": null
+    },
+    {
+      "anchored": null,
+      "file": {
+        "dropped": null,
+        "firstBreak": null,
+        "headHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "kept": null,
+        "mode": "file",
+        "reason": null,
+        "records": 0,
+        "verdict": "VERIFIED",
+        "verdictText": "VERIFIED mode=file records=0 head=0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "name": "empty-file",
+      "wire": null
+    },
+    {
+      "anchored": null,
+      "file": {
+        "dropped": 8,
+        "firstBreak": {
+          "bodySeq": null,
+          "byteOffset": 1309,
+          "expected": "9cdc1efe325d2ce2d615d121fc46e1f7bd131dfc257d0a8a154648f7b6d67497",
+          "line": 6,
+          "reason": "hash mismatch: the line or an earlier one was changed",
+          "recorded": "ee40a347ef620af7216cb6740303f86a8bf4ed1ffccbbb1d3f8327e5980498e0",
+          "seq": 6
+        },
+        "headHex": "d18b43c673fc43ca759d0009ed1f298783cdbaef7b124b6f91a9aed2b7d0c6e9",
+        "kept": 5,
+        "mode": "file",
+        "reason": "hash mismatch: the line or an earlier one was changed",
+        "records": 5,
+        "verdict": "BROKEN",
+        "verdictText": "BROKEN mode=file seq=6 line=6 byte=1309 kept=5 dropped=8 reason=hash mismatch: the line or an earlier one was changed recorded=ee40a347ef620af7216cb6740303f86a8bf4ed1ffccbbb1d3f8327e5980498e0 expected=9cdc1efe325d2ce2d615d121fc46e1f7bd131dfc257d0a8a154648f7b6d67497"
+      },
+      "name": "hash-mismatch-valid-json",
+      "wire": null
+    },
+    {
+      "anchored": {
+        "dropped": null,
+        "firstBreak": null,
+        "headHex": "16183bfb83c91dd08026ec531a2187986ef1749efbfc6a4856094551d74e8836",
+        "kept": null,
+        "mode": "wire",
+        "reason": null,
+        "records": 11,
+        "verdict": "VERIFIED",
+        "verdictText": "VERIFIED mode=wire records=11 head=16183bfb83c91dd08026ec531a2187986ef1749efbfc6a4856094551d74e8836"
+      },
+      "file": {
+        "dropped": null,
+        "firstBreak": null,
+        "headHex": "8481cd0f8166b1f20463c0761a76857b104d31987a998c78fc8c2b7340ab763c",
+        "kept": null,
+        "mode": "file",
+        "reason": null,
+        "records": 13,
+        "verdict": "VERIFIED",
+        "verdictText": "VERIFIED mode=file records=13 head=8481cd0f8166b1f20463c0761a76857b104d31987a998c78fc8c2b7340ab763c"
+      },
+      "name": "intact-live-ticks",
+      "wire": {
+        "dropped": null,
+        "firstBreak": null,
+        "headHex": "16183bfb83c91dd08026ec531a2187986ef1749efbfc6a4856094551d74e8836",
+        "kept": null,
+        "mode": "wire",
+        "reason": null,
+        "records": 12,
+        "verdict": "VERIFIED",
+        "verdictText": "VERIFIED mode=wire records=12 head=16183bfb83c91dd08026ec531a2187986ef1749efbfc6a4856094551d74e8836"
+      }
+    },
+    {
+      "anchored": null,
+      "file": {
+        "dropped": null,
+        "firstBreak": null,
+        "headHex": "f1a87a53424a0439d89944a6d65683243ceda941d51ae367bef74ed1235f6e6b",
+        "kept": null,
+        "mode": "file",
+        "reason": null,
+        "records": 17,
+        "verdict": "VERIFIED",
+        "verdictText": "VERIFIED mode=file records=17 head=f1a87a53424a0439d89944a6d65683243ceda941d51ae367bef74ed1235f6e6b"
+      },
+      "name": "intact-rollback-arc",
+      "wire": null
+    },
+    {
+      "anchored": null,
+      "file": {
+        "dropped": 10,
+        "firstBreak": {
+          "bodySeq": 4,
+          "byteOffset": 710,
+          "expected": "0f28dce17acd6395dd3674f04db7b78160d40bd63ea0a444fa8ad807ce74b3f9",
+          "line": 4,
+          "reason": "body is not canonical (it did not round-trip)",
+          "recorded": "0f28dce17acd6395dd3674f04db7b78160d40bd63ea0a444fa8ad807ce74b3f9",
+          "seq": 4
+        },
+        "headHex": "06aeec51f7a979a76e89879b8e07cafac72639977085e0cf3adfd915a250a128",
+        "kept": 3,
+        "mode": "file",
+        "reason": "body is not canonical (it did not round-trip)",
+        "records": 3,
+        "verdict": "BROKEN",
+        "verdictText": "BROKEN mode=file seq=4 line=4 byte=710 kept=3 dropped=10 reason=body is not canonical (it did not round-trip) recorded=0f28dce17acd6395dd3674f04db7b78160d40bd63ea0a444fa8ad807ce74b3f9 expected=0f28dce17acd6395dd3674f04db7b78160d40bd63ea0a444fa8ad807ce74b3f9 body_seq=4"
+      },
+      "name": "noncanonical-body-rehashed",
+      "wire": null
+    },
+    {
+      "anchored": null,
+      "file": {
+        "dropped": 1,
+        "firstBreak": {
+          "bodySeq": null,
+          "byteOffset": 3905,
+          "expected": "8ddd1d97433c4cebcb0ef1561ccdecc8423f110d3336e698182139f5cece41ee",
+          "line": 14,
+          "reason": "hash mismatch: the line or an earlier one was changed",
+          "recorded": "06aeec51f7a979a76e89879b8e07cafac72639977085e0cf3adfd915a250a128",
+          "seq": 14
+        },
+        "headHex": "8481cd0f8166b1f20463c0761a76857b104d31987a998c78fc8c2b7340ab763c",
+        "kept": 13,
+        "mode": "file",
+        "reason": "hash mismatch: the line or an earlier one was changed",
+        "records": 13,
+        "verdict": "BROKEN",
+        "verdictText": "BROKEN mode=file seq=14 line=14 byte=3905 kept=13 dropped=1 reason=hash mismatch: the line or an earlier one was changed recorded=06aeec51f7a979a76e89879b8e07cafac72639977085e0cf3adfd915a250a128 expected=8ddd1d97433c4cebcb0ef1561ccdecc8423f110d3336e698182139f5cece41ee"
+      },
+      "name": "stale-suffix-replay",
+      "wire": null
+    },
+    {
+      "anchored": null,
+      "file": {
+        "dropped": null,
+        "firstBreak": null,
+        "headHex": "16183bfb83c91dd08026ec531a2187986ef1749efbfc6a4856094551d74e8836",
+        "kept": null,
+        "mode": "file",
+        "reason": null,
+        "records": 12,
+        "verdict": "VERIFIED",
+        "verdictText": "VERIFIED mode=file records=12 head=16183bfb83c91dd08026ec531a2187986ef1749efbfc6a4856094551d74e8836"
+      },
+      "name": "truncated-lineboundary",
+      "wire": null
+    },
+    {
+      "anchored": null,
+      "file": {
+        "dropped": 1,
+        "firstBreak": {
+          "bodySeq": null,
+          "byteOffset": 3721,
+          "expected": null,
+          "line": 13,
+          "reason": "partial trailing line",
+          "recorded": null,
+          "seq": 13
+        },
+        "headHex": "16183bfb83c91dd08026ec531a2187986ef1749efbfc6a4856094551d74e8836",
+        "kept": 12,
+        "mode": "file",
+        "reason": "partial trailing line",
+        "records": 12,
+        "verdict": "BROKEN",
+        "verdictText": "BROKEN mode=file seq=13 line=13 byte=3721 kept=12 dropped=1 reason=partial trailing line"
+      },
+      "name": "truncated-midline",
+      "wire": null
+    },
+    {
+      "anchored": null,
+      "file": {
+        "dropped": null,
+        "firstBreak": null,
+        "headHex": "907427811941adcf6b5d856cefe2f20e3d341a4e1dbbddf6d49943fdc2833566",
+        "kept": null,
+        "mode": "file",
+        "reason": null,
+        "records": 11,
+        "verdict": "VERIFIED",
+        "verdictText": "VERIFIED mode=file records=11 head=907427811941adcf6b5d856cefe2f20e3d341a4e1dbbddf6d49943fdc2833566"
+      },
+      "name": "unicode-crlf-intact",
+      "wire": null
+    },
+    {
+      "anchored": null,
+      "file": null,
+      "name": "wire-flip",
+      "wire": null
+    }
+  ],
+  "floats": [
+    {
+      "expected": "0.1",
+      "value": "0.1"
+    },
+    {
+      "expected": "0.5",
+      "value": "0.5"
+    },
+    {
+      "expected": "-1.5",
+      "value": "-1.5"
+    },
+    {
+      "expected": "74.5",
+      "value": "74.5"
+    },
+    {
+      "expected": "100",
+      "value": "100"
+    },
+    {
+      "expected": "0",
+      "value": "0"
+    },
+    {
+      "expected": "0",
+      "value": "0"
+    },
+    {
+      "expected": "3.141592653589793",
+      "value": "3.141592653589793"
+    },
+    {
+      "expected": "0.3333333333333333",
+      "value": "0.3333333333333333"
+    },
+    {
+      "expected": "2.718281828459045",
+      "value": "2.718281828459045"
+    },
+    {
+      "expected": "-987654321.123456",
+      "value": "-987654321.123456"
+    },
+    {
+      "expected": "0.00000025",
+      "value": "0.00000025"
+    },
+    {
+      "expected": "0.000001",
+      "value": "0.000001"
+    },
+    {
+      "expected": "0.0000001",
+      "value": "0.0000001"
+    },
+    {
+      "expected": "-0.00000015",
+      "value": "-0.00000015"
+    },
+    {
+      "expected": "0.0000001",
+      "value": "0.0000001"
+    },
+    {
+      "expected": "1000000000000000.1",
+      "value": "1000000000000000.1"
+    },
+    {
+      "expected": "1000000000000000",
+      "value": "1000000000000000"
+    },
+    {
+      "expected": "9007199254740992",
+      "value": "9007199254740992"
+    },
+    {
+      "expected": "9007199254740991",
+      "value": "9007199254740991"
+    },
+    {
+      "expected": "1000000000000000000000",
+      "value": "1000000000000000000000"
+    },
+    {
+      "expected": "10000000000000000000000",
+      "value": "10000000000000000000000"
+    },
+    {
+      "expected": "-1000000000000000000000",
+      "value": "-1000000000000000000000"
+    },
+    {
+      "expected": "123456789012345680000000000000",
+      "value": "123456789012345680000000000000"
+    },
+    {
+      "expected": "0.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000005",
+      "value": "0.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000005"
+    },
+    {
+      "expected": "1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "value": "1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "expected": "179769313486231570000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "value": "179769313486231570000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+ "name": "hash-mismatch-valid-json",
+ "schema": "qroom-l2-fixture/v1",
+ "source": "A-events.log (real qroomd)",
+ "room": "377926a1ebe2",
+ "provenance": {
+  "kernelVersion": "v0.1.0-intf0d1b98",
+  "kernelSha": "f0d1b98aee6c7f1f478932236386953fc437d885",
+  "recorded": "2027-01-01T05:48:52Z",
+  "commands": "tools/l2-goldens/gen/capture.sh (rooms A-D) + gen/mutate.mjs for derived classes",
+  "logSha256": "c6beb93677ef03eb7a872f9e2700cad7ed38d9345e067f366b246126a74863c8",
+  "observationSha256": null
+ },
+ "expected": {
+  "verdict": "BROKEN",
+  "records": 5,
+  "headHex": "d18b43c673fc43ca759d0009ed1f298783cdbaef7b124b6f91a9aed2b7d0c6e9",
+  "kept": 5,
+  "dropped": 8,
+  "recovered": true,
+  "reason": "hash mismatch: the line or an earlier one was changed",
+  "firstBreak": {
+   "seq": 6,
+   "line": 6,
+   "byteOffset": 1309,
+   "reason": "hash mismatch: the line or an earlier one was changed",
+   "recorded": "ee40a347ef620af7216cb6740303f86a8bf4ed1ffccbbb1d3f8327e5980498e0",
+   "expected": "9cdc1efe325d2ce2d615d121fc46e1f7bd131dfc257d0a8a154648f7b6d67497",
+   "bodySeq": null
+  }
+ },
+ "oracle": {
+  "logsExit": 1,
+  "logs": "breaks at event 6 (line 6)"
+ },
+ "notes": "body case-flipped mid-line (still valid, canonical JSON) and the recorded hash replaced by plain sha256(body) — a right-looking hash from the wrong preimage formula"
+}

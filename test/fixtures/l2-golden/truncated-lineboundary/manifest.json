@@ -1,0 +1,29 @@
+{
+ "name": "truncated-lineboundary",
+ "schema": "qroom-l2-fixture/v1",
+ "source": "A-events.log (real qroomd)",
+ "room": "377926a1ebe2",
+ "provenance": {
+  "kernelVersion": "v0.1.0-intf0d1b98",
+  "kernelSha": "f0d1b98aee6c7f1f478932236386953fc437d885",
+  "recorded": "2027-01-01T05:48:52Z",
+  "commands": "tools/l2-goldens/gen/capture.sh (rooms A-D) + gen/mutate.mjs for derived classes",
+  "logSha256": "ba77cc0814b523952c2f868af6354907f6a9b4f761094b501f03c15e8499e717",
+  "observationSha256": null
+ },
+ "expected": {
+  "verdict": "VERIFIED",
+  "records": 12,
+  "headHex": "16183bfb83c91dd08026ec531a2187986ef1749efbfc6a4856094551d74e8836",
+  "kept": 12,
+  "dropped": 0,
+  "recovered": false,
+  "reason": null,
+  "firstBreak": null
+ },
+ "oracle": {
+  "logsExit": 0,
+  "logs": "exit 0, bodies printed"
+ },
+ "notes": "the last complete line removed — chain-consistent shortening; VERIFIED by design. Honest limitation (QB9/P1): integrity proves no length — distinguishing this needs an external head anchor (log.head or a wire hash)"
+}

@@ -1,0 +1,1 @@
+BROKEN mode=file seq=13 line=13 byte=3721 kept=12 dropped=1 reason=partial trailing line

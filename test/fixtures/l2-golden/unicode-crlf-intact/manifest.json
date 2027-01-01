@@ -1,0 +1,29 @@
+{
+ "name": "unicode-crlf-intact",
+ "schema": "qroom-l2-fixture/v1",
+ "source": "D-events.log (real qroomd)",
+ "room": "568d2fb5b193",
+ "provenance": {
+  "kernelVersion": "v0.1.0-intf0d1b98",
+  "kernelSha": "f0d1b98aee6c7f1f478932236386953fc437d885",
+  "recorded": "2027-01-01T05:50:35Z",
+  "commands": "tools/l2-goldens/gen/capture.sh (rooms A-D) + gen/mutate.mjs for derived classes",
+  "logSha256": "db8504b6140549660cd44c9a8b0f25bdf9a62bd210e4bca7dffadb61906f39ac",
+  "observationSha256": null
+ },
+ "expected": {
+  "verdict": "VERIFIED",
+  "records": 11,
+  "headHex": "907427811941adcf6b5d856cefe2f20e3d341a4e1dbbddf6d49943fdc2833566",
+  "kept": 11,
+  "dropped": 0,
+  "recovered": false,
+  "reason": null,
+  "firstBreak": null
+ },
+ "oracle": {
+  "logsExit": 0,
+  "logs": "exit 0, bodies printed"
+ },
+ "notes": "intact real-kernel room whose app.install carries CRLF, é/😀, and <img src=x onerror=alert(1)> as data: must VERIFY, no false positive"
+}

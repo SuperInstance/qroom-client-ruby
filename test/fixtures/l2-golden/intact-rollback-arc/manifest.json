@@ -1,0 +1,29 @@
+{
+ "name": "intact-rollback-arc",
+ "schema": "qroom-l2-fixture/v1",
+ "source": "B-events.log (real qroomd)",
+ "room": "953e2c1b58c2",
+ "provenance": {
+  "kernelVersion": "v0.1.0-intf0d1b98",
+  "kernelSha": "f0d1b98aee6c7f1f478932236386953fc437d885",
+  "recorded": "2027-01-01T05:49:01Z",
+  "commands": "tools/l2-goldens/gen/capture.sh (rooms A-D) + gen/mutate.mjs for derived classes",
+  "logSha256": "14ce743cd086cfc9380a2e4015116d6f9f828ab53adc1edc16160bdc298206c1",
+  "observationSha256": null
+ },
+ "expected": {
+  "verdict": "VERIFIED",
+  "records": 17,
+  "headHex": "f1a87a53424a0439d89944a6d65683243ceda941d51ae367bef74ed1235f6e6b",
+  "kept": 17,
+  "dropped": 0,
+  "recovered": false,
+  "reason": null,
+  "firstBreak": null
+ },
+ "oracle": {
+  "logsExit": 0,
+  "logs": "exit 0, bodies printed"
+ },
+ "notes": "intact real-kernel arc: promote on the live clock, stop, restart --sim-clock frozen, the wall watchdog appends deploy.rollback, stop"
+}

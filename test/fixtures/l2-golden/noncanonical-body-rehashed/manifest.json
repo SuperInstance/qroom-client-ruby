@@ -1,0 +1,37 @@
+{
+ "name": "noncanonical-body-rehashed",
+ "schema": "qroom-l2-fixture/v1",
+ "source": "A-events.log (real qroomd)",
+ "room": "377926a1ebe2",
+ "provenance": {
+  "kernelVersion": "v0.1.0-intf0d1b98",
+  "kernelSha": "f0d1b98aee6c7f1f478932236386953fc437d885",
+  "recorded": "2027-01-01T05:48:52Z",
+  "commands": "tools/l2-goldens/gen/capture.sh (rooms A-D) + gen/mutate.mjs for derived classes",
+  "logSha256": "e706ef69c768e6558be0c509141bd4f38d4a864871850053f5b7f0b7fe39d0d3",
+  "observationSha256": null
+ },
+ "expected": {
+  "verdict": "BROKEN",
+  "records": 3,
+  "headHex": "06aeec51f7a979a76e89879b8e07cafac72639977085e0cf3adfd915a250a128",
+  "kept": 3,
+  "dropped": 10,
+  "recovered": true,
+  "reason": "body is not canonical (it did not round-trip)",
+  "firstBreak": {
+   "seq": 4,
+   "line": 4,
+   "byteOffset": 710,
+   "reason": "body is not canonical (it did not round-trip)",
+   "recorded": "0f28dce17acd6395dd3674f04db7b78160d40bd63ea0a444fa8ad807ce74b3f9",
+   "expected": "0f28dce17acd6395dd3674f04db7b78160d40bd63ea0a444fa8ad807ce74b3f9",
+   "bodySeq": 4
+  }
+ },
+ "oracle": {
+  "logsExit": 0,
+  "logs": "the logs oracle is chain-only and PASSES this file; kernel + walker cut it (P1 holes #1/#2) — the walker must never trust the chain oracle alone"
+ },
+ "notes": "a space inserted after the first colon, chain re-hashed — P1 hole #2: valid JSON, right hash, non-canonical body; the kernel cuts with the round-trip reason, `qroomd logs` passes (exit 0)"
+}

@@ -1,0 +1,26 @@
+{
+ "name": "wire-flip",
+ "schema": "qroom-l2-fixture/v1",
+ "source": "A-wire.json (GET /logs capture)",
+ "room": "377926a1ebe2",
+ "provenance": {
+  "kernelVersion": "v0.1.0-intf0d1b98",
+  "kernelSha": "f0d1b98aee6c7f1f478932236386953fc437d885",
+  "recorded": "2027-01-01T05:48:52Z",
+  "commands": "tools/l2-goldens/gen/capture.sh (rooms A-D) + gen/mutate.mjs for derived classes",
+  "logSha256": null,
+  "observationSha256": null
+ },
+ "expected": null,
+ "wire": {
+  "file": "wire-live.json",
+  "verdict": "BROKEN",
+  "seq": 1,
+  "reason": "hash mismatch: the line or an earlier one was changed"
+ },
+ "oracle": {
+  "logsExit": 0,
+  "logs": "exit 0, bodies printed"
+ },
+ "notes": "first wire event's hash digit flipped in the captured GET /logs receipt; the intact payload walks VERIFIED (see intact-live-ticks), this must cut at seq 1"
+}

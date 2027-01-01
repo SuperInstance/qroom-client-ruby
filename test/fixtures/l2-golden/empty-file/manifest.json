@@ -1,0 +1,29 @@
+{
+ "name": "empty-file",
+ "schema": "qroom-l2-fixture/v1",
+ "source": "synthetic (zero bytes)",
+ "room": "377926a1ebe2",
+ "provenance": {
+  "kernelVersion": "v0.1.0-intf0d1b98",
+  "kernelSha": "f0d1b98aee6c7f1f478932236386953fc437d885",
+  "recorded": "2027-01-01T05:48:52Z",
+  "commands": "tools/l2-goldens/gen/capture.sh (rooms A-D) + gen/mutate.mjs for derived classes",
+  "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "observationSha256": null
+ },
+ "expected": {
+  "verdict": "VERIFIED",
+  "records": 0,
+  "headHex": "0000000000000000000000000000000000000000000000000000000000000000",
+  "kept": 0,
+  "dropped": 0,
+  "recovered": false,
+  "reason": null,
+  "firstBreak": null
+ },
+ "oracle": {
+  "logsExit": null,
+  "logs": "n/a: `qroomd logs` reports \"no events\" and exits 1 on an empty log while both the kernel and the walker VERIFY records=0 — documented oracle divergence, not a disagreement"
+ },
+ "notes": "zero bytes — the kernel opens clean and the walker VERIFIES records=0 at the genesis head; `qroomd logs` exits 1 (\"no events\"), a documented oracle divergence, not a chain disagreement"
+}

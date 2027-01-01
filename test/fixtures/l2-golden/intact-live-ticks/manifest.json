@@ -1,0 +1,35 @@
+{
+ "name": "intact-live-ticks",
+ "schema": "qroom-l2-fixture/v1",
+ "source": "A-events.log (real qroomd)",
+ "room": "377926a1ebe2",
+ "provenance": {
+  "kernelVersion": "v0.1.0-intf0d1b98",
+  "kernelSha": "f0d1b98aee6c7f1f478932236386953fc437d885",
+  "recorded": "2027-01-01T05:48:52Z",
+  "commands": "tools/l2-goldens/gen/capture.sh (rooms A-D) + gen/mutate.mjs for derived classes",
+  "logSha256": "5ff772e671f2e482951c751c730db777ea631bbe658c4ddebc19c522f4a9f31e",
+  "observationSha256": "853f2b49989df36f56d55b8ad06ded35e72b4cb3172452f557204b18adeb15c4"
+ },
+ "expected": {
+  "verdict": "VERIFIED",
+  "records": 13,
+  "headHex": "8481cd0f8166b1f20463c0761a76857b104d31987a998c78fc8c2b7340ab763c",
+  "kept": 13,
+  "dropped": 0,
+  "recovered": false,
+  "reason": null,
+  "firstBreak": null
+ },
+ "wire": {
+  "file": "wire-live.json",
+  "verdict": "VERIFIED",
+  "records": 12,
+  "headHex": "16183bfb83c91dd08026ec531a2187986ef1749efbfc6a4856094551d74e8836"
+ },
+ "oracle": {
+  "logsExit": 0,
+  "logs": "exit 0, bodies printed"
+ },
+ "notes": "intact real-kernel room: live sim clock, promoted blink, idle past watchdog, graceful stop; mcu.tick grew 2 -> 205 between the two observation samples without any trial"
+}

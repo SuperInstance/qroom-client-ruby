@@ -1,0 +1,37 @@
+{
+ "name": "stale-suffix-replay",
+ "schema": "qroom-l2-fixture/v1",
+ "source": "A-events.log (real qroomd)",
+ "room": "377926a1ebe2",
+ "provenance": {
+  "kernelVersion": "v0.1.0-intf0d1b98",
+  "kernelSha": "f0d1b98aee6c7f1f478932236386953fc437d885",
+  "recorded": "2027-01-01T05:48:52Z",
+  "commands": "tools/l2-goldens/gen/capture.sh (rooms A-D) + gen/mutate.mjs for derived classes",
+  "logSha256": "ae463b3f7b8a9dacad0c04791449f0801d0f92c0536224655e6d8b32e7376423",
+  "observationSha256": null
+ },
+ "expected": {
+  "verdict": "BROKEN",
+  "records": 13,
+  "headHex": "8481cd0f8166b1f20463c0761a76857b104d31987a998c78fc8c2b7340ab763c",
+  "kept": 13,
+  "dropped": 1,
+  "recovered": true,
+  "reason": "hash mismatch: the line or an earlier one was changed",
+  "firstBreak": {
+   "seq": 14,
+   "line": 14,
+   "byteOffset": 3905,
+   "reason": "hash mismatch: the line or an earlier one was changed",
+   "recorded": "06aeec51f7a979a76e89879b8e07cafac72639977085e0cf3adfd915a250a128",
+   "expected": "8ddd1d97433c4cebcb0ef1561ccdecc8423f110d3336e698182139f5cece41ee",
+   "bodySeq": null
+  }
+ },
+ "oracle": {
+  "logsExit": 1,
+  "logs": "breaks at event 14 (line 14)"
+ },
+ "notes": "a previously-valid line from position 3 re-appended after the head (old-suffix replay, P1 battery class)"
+}
