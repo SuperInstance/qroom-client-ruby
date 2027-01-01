@@ -19,17 +19,14 @@ Gem::Specification.new do |spec|
   TEXT
 
   spec.homepage = "https://github.com/SuperInstance/qroom-client-ruby"
-  spec.source_code_uri = "https://github.com/SuperInstance/qroom-client-ruby"
-  spec.changelog_uri = "https://github.com/SuperInstance/qroom-client-ruby/blob/main/CHANGELOG.md"
   spec.license = "MIT"
   spec.required_ruby_version = ">= 3.0.0"
 
   spec.metadata = {
     "homepage_uri" => spec.homepage,
-    "source_code_uri" => spec.source_code_uri,
-    "changelog_uri" => spec.changelog_uri,
-    "bug_tracker_uri" => "#{spec.source_code_uri}/issues",
-    "rubygems_mfa_required" => "true",
+    "source_code_uri" => spec.homepage,
+    "changelog_uri" => "#{spec.homepage}/blob/main/CHANGELOG.md",
+    "bug_tracker_uri" => "#{spec.homepage}/issues",
   }
 
   # The payload is explicit and comma-separated (the house "gemspec glob

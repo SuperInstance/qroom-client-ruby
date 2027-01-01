@@ -57,5 +57,11 @@ First release. The qroom room API was merged and stable on `qroom` main
 ### Notes
 
 - Zero runtime dependencies. The standard library only; minitest for the tests.
+- The gemspec's `rubygems_mfa_required` metadata flag was **removed** for this
+  publish: RubyGems refuses to push a gem that declares it unless the owner
+  account has MFA enabled, and enabling MFA is an interactive action for the
+  account owner. The gem's code and behaviour are unaffected. To restore the
+  flag: enable MFA on the RubyGems account, then add
+  `"rubygems_mfa_required" => "true"` to `spec.metadata`.
 - The shared float-parity table ships 27 vectors; the KAT runs 30 float checks
   (the 27 vectors plus NaN, +Inf and -Inf), matching the JS KAT.
